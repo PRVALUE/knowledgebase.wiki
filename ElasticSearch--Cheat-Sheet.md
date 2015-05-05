@@ -1,4 +1,4 @@
-# ElasticSearch - Tutorial
+# ElasticSearch Cheat Sheet
 
 ## Basic Operations
 
