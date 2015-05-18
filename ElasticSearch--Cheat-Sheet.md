@@ -51,3 +51,41 @@ GET /datayes/news/_search
   }
 }
 ```
+
+### Aggregations with Filters
+
+**background:**
+The data user need to know the news count of each symbol (equity) after Jan 1st, 2013.
+
+**solution:**
+
+```
+GET datayes/news/_search
+{
+  "query": {
+    "filtered": {
+      "filter":{
+        "bool":{
+          "must":[
+            {
+              "numeric_range": {
+                "newsPublishTimestamp": {
+                  "gte": "2013-01-01"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "aggs" : {
+    "symbol_list" : {
+        "terms" : { 
+          "field" : "symbol_list" ,
+          "size": 0
+        }
+    }
+  }
+}
+```
