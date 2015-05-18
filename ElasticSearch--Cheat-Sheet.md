@@ -90,3 +90,34 @@ GET datayes/news/_search
   }
 }
 ```
+
+### Sort
+
+**background:**
+
+The data user need to sort news by published date
+
+**solution:**
+
+```
+GET datayes/news/_search
+{
+  "sort" : [
+    { "newsPublishTimestamp" : {"order" : "desc"}},
+    "_score"
+  ],
+    "fields": ["newsPublishSite", "newsInsertTime", "newsPublishTime"],
+  "query": {
+    "filtered": {
+      "filter":{
+        "numeric_range": {
+          "newsPublishTimestamp": {
+            "gte": "2015-05-13",
+            "lt": "2015-05-14"
+          }
+        }
+      }
+    }
+  }
+}
+```
