@@ -55,6 +55,7 @@ GET /datayes/news/_search
 ### Aggregations with Filters
 
 **background:**
+
 The data user need to know the news count of each symbol (equity) after Jan 1st, 2013.
 
 **solution:**
