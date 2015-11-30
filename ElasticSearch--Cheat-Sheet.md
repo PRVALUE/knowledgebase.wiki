@@ -2,6 +2,23 @@
 
 ## Basic Operations
 
+### Create an index and an type by elasticsearch.py:
+
+```
+from elasticsearch import Elasticsearch
+es = Elasticsearch(
+	[
+		'http://user:pass@host:9200/',
+	],
+	verify_certs=True
+)
+
+# create index
+es.indices.create(index="index_name")
+# create type
+es.indices.put_mapping(index="index_name", doc_type="type_name", body={'type_name':{'properties':{'id':{'type':'string'}}}})
+```
+
 ### Create a new field not_analyzed:
 
 **background:**
