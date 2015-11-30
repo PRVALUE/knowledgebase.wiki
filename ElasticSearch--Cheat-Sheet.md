@@ -2,7 +2,7 @@
 
 ## Basic Operations
 
-### Create an index and an type by elasticsearch.py:
+### Create an index and a type by elasticsearch.py:
 
 ```
 from elasticsearch import Elasticsearch
@@ -16,7 +16,16 @@ es = Elasticsearch(
 # create index
 es.indices.create(index="index_name")
 # create type
-es.indices.put_mapping(index="index_name", doc_type="type_name", body={'type_name':{'properties':{'id':{'type':'string'}}}})
+body = {
+	'type_name':{
+		'properties':{
+			'id':{
+				'type':'string'
+			}
+		}
+	}
+}
+es.indices.put_mapping(index="index_name", doc_type="type_name", body=body)
 ```
 
 ### Create a new field not_analyzed:
