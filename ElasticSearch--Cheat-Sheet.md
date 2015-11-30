@@ -15,6 +15,7 @@ es = Elasticsearch(
 
 # create index
 es.indices.create(index="index_name")
+
 # create type
 body = {
 	'type_name':{
